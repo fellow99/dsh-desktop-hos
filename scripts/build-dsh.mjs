@@ -13,8 +13,8 @@ import { fileURLToPath } from 'node:url';
 
 const projectRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const dshRoot = resolve(projectRoot, '../deepseek-harness');
-// 补丁按 dsh 版本分目录存放；当前构建基于 dsh dsh-v0.2.2-rc.3。
-const patchDir = resolve(projectRoot, 'patches/dsh-v0.2.2-rc.3');
+// 补丁按 dsh 版本分目录存放；当前构建基于 dsh dsh-v0.3.0-rc.1。
+const patchDir = resolve(projectRoot, 'patches/dsh-v0.3.0-rc.1');
 const patchFiles = [
   resolve(patchDir, 'dsh-allow-all-interfaces.patch'),
   resolve(patchDir, 'dsh-disable-native-picker.patch'),
@@ -22,13 +22,11 @@ const patchFiles = [
   resolve(patchDir, 'dsh-rebrand.patch'),
   resolve(patchDir, 'dsh-flock-openharmony.patch'),
   resolve(patchDir, 'dsh-hardlink-to-rename.patch'),
+  resolve(patchDir, 'dsh-fs-primitives.patch'),
   resolve(patchDir, 'dsh-fs-hardlink-fallback.patch'),
-  resolve(patchDir, 'dsh-fs-remove-primitive.patch'),
-  resolve(patchDir, 'dsh-fs-write-bytes.patch'),
   resolve(patchDir, 'dsh-extra-writable-roots.patch'),
   resolve(patchDir, 'dsh-disable-lefthook-postinstall.patch'),
   resolve(patchDir, 'dsh-attachment-durable-walk-sandbox.patch'),
-  resolve(patchDir, 'dsh-fs-chmod-primitive.patch'),
 ];
 
 // pnpm/tsdown 在无 TTY 时中止模块重建与依赖检查，故设 CI 使其自动处理
@@ -60,13 +58,20 @@ if (!existsSync(dshRoot)) {
 // 0.5 清理 workspace 残留：版本切换或 collect/deploy 遗留的空壳目录会被 tsdown 的
 //     vendor/* 与 packages/*/* glob 匹配，并导致 build 报 dsh-root entry 失败。
 //     真包至少含 package.json 或 src/；两者皆无的空壳目录即残留，直接删除。
+//     嵌套包组（如 vendor/im/ 无顶层 package.json/src，但 im/core 等子目录是真实包）
+//     须递归探测一层，否则会被误删导致 Typer 解析 cordis-plugin-im-core 失败。
 const workspaceResidueRoots = [];
 {
   const vendorDir = resolve(dshRoot, 'vendor');
   if (existsSync(vendorDir)) {
     for (const entry of readdirSync(vendorDir, { withFileTypes: true })) {
       if (!entry.isDirectory()) continue;
-      workspaceResidueRoots.push(resolve(vendorDir, entry.name));
+      const dir = resolve(vendorDir, entry.name);
+      if (existsSync(resolve(dir, 'package.json')) || existsSync(resolve(dir, 'src'))) continue
+      const hasNestedPackage = readdirSync(dir, { withFileTypes: true })
+        .some((child) => child.isDirectory() && existsSync(resolve(dir, child.name, 'package.json')))
+      if (hasNestedPackage) continue
+      workspaceResidueRoots.push(dir);
     }
   }
   const packagesDir = resolve(dshRoot, 'packages');

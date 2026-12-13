@@ -2,8 +2,8 @@
   "app": {
     "bundleName": "top.fellow99.dsh.DshDesktopHos",
     "vendor": "example",
-    "versionCode": 1100,
-    "versionName": "0.2.2",
+    "versionCode": 1200,
+    "versionName": "0.3.0",
     "icon": "$media:app_icon",
     "label": "$string:app_name",
     "configuration": "$profile:configuration",
