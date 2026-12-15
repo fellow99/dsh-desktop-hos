@@ -23,7 +23,6 @@ const patchFiles = [
   resolve(patchDir, 'dsh-flock-openharmony.patch'),
   resolve(patchDir, 'dsh-hardlink-to-rename.patch'),
   resolve(patchDir, 'dsh-fs-primitives.patch'),
-  resolve(patchDir, 'dsh-fs-hardlink-fallback.patch'),
   resolve(patchDir, 'dsh-extra-writable-roots.patch'),
   resolve(patchDir, 'dsh-disable-lefthook-postinstall.patch'),
   resolve(patchDir, 'dsh-attachment-durable-walk-sandbox.patch'),
