@@ -590,21 +590,33 @@ async function startHost() {
     const port = ctx.webServer.port;
     const host = pickReachableHost();
     const baseUrl = 'http://' + host + ':' + port + '/';
-    // dsh（rc.1，2026-08-24 browser-token-authentication 起）对 Web UI 根路径启用浏览器会话
-    // token 认证：首次加载必须携带 ?token=<launchToken>（由 ctx.connection.authenticatedUrl 生成），
-    // 服务端校验后下发绑定 authority 的签名 cookie 并重定向到干净的 /；裸 / 一律返回 401。
-    // 内嵌渲染进程与 Host 同机、可信，故直接用进程 launchToken 生成认证 URL。token 交换发生在
-    // Host 头被改写为 127.0.0.1:<port> 之后，cookie 的 authority 与后续请求的改写 Host 一致。
-    let url = baseUrl;
+    // dsh（browser-token-authentication 起）对 Web UI 根路径启用会话认证。桌面壳架构：
+    // ① 主进程（此处）生成 43 字符启动凭据 secret；② host 进程注册 DesktopAuthentication
+    //    插件（cookie 验证器，值=secret，timingSafeEqual）；③ renderer 请求由 installLoopbackRewrite
+    //    的改写层注入 Cookie: dsh-desktop-session=<secret>；④ webserver 授权链 cookie→peer→放行。
+    // 凭据只在主进程与 host 进程间内存流动，不落盘。（旧实现调 connection.authenticatedUrl——
+    // 该方法在当前 dsh 上不存在：顶层无、authentication 子服务也无；正确入口是官方 admission 模式。）
+    const secret = require('node:crypto').randomBytes(32).toString('base64url');
+    globalThis.__dshDesktopSecret = secret;
     try {
-      if (ctx.connection && typeof ctx.connection.authenticatedUrl === 'function') {
-        url = ctx.connection.authenticatedUrl(baseUrl);
-      } else {
-        console.error('[dsh-harmony] ctx.connection.authenticatedUrl 不可用，回退裸 URL（可能 401）');
+      const desktopAuth = require(join(DSH_ROOT, 'node_modules', '@deepseek-ai', 'dsh-host-authentication-desktop', 'lib', 'index.js'));
+      if (typeof ctx.plugin === 'function') {
+        await ctx.plugin(desktopAuth, { readSecret: () => secret });
+      } else if (typeof desktopAuth.apply === 'function') {
+          desktopAuth.apply(ctx, { readSecret: () => secret });
+        } else {
+          console.error('[dsh-harmony] DesktopAuthentication 插件接口未知，注册跳过（可能 401）');
+        }
+      const admission = ctx.connection.authentication.authenticate({
+        headers: { cookie: 'dsh-desktop-session=' + secret },
+      });
+      if (admission && 'rejection' in admission) {
+        console.error('[dsh-harmony] DesktopAuthentication 拒绝启动凭据:', admission.rejection?.message ?? admission.rejection);
       }
     } catch (e) {
-      console.error('[dsh-harmony] authenticatedUrl 生成失败，回退裸 URL:', e);
+      console.error('[dsh-harmony] DesktopAuthentication 注册/校验失败（继续启动，可能 401）:', e);
     }
+    const url = baseUrl;
     console.log('[dsh-harmony] host 就绪: ' + baseUrl);
     return {
       ctx,
@@ -745,6 +757,9 @@ function installLoopbackHeaderRewrite(win, port) {
               || target.protocol === 'ws:' || target.protocol === 'wss:')
           && target.port === String(port)) {
         headers.Host = loopbackAuthority;
+        // 会话 cookie 注入（DesktopAuthentication 桌面壳架构）：renderer 每次请求都带
+        // dsh-desktop-session=<启动 secret>，webserver 授权链据此换 peer 放行；secret 仅内存。
+        if (globalThis.__dshDesktopSecret) headers['Cookie'] = 'dsh-desktop-session=' + globalThis.__dshDesktopSecret;
         // 同源请求浏览器会带 Origin（POST fetch / WS 升级）；改写为 loopback 以通过围栏的 Origin 比对。
         // WS 升级的 Origin 是页面来源（http），改写为 http://127.0.0.1:<port> 与改写后的 Host 一致。
         if (typeof headers.Origin === 'string' && headers.Origin.length > 0) {
