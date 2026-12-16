@@ -153,7 +153,7 @@ jobs:
         run: node scripts/collect-dsh.mjs
 
       - name: ③b tar dsh-dist → resfile
-        run: tar -czf web_engine/src/main/resources/resfile/resources/app/dsh-dist.tar.gz --format=ustar -C . dsh-dist
+        run: tar -czf web_engine/src/main/resources/resfile/resources/app/dsh-dist.tar.gz --format=ustar --dereference -C . dsh-dist
 
       - name: ④ hvigorw assembleHap（debug，未签名）
         run: hvigorw assembleHap --mode module -p product=default -p buildMode=debug --no-daemon
