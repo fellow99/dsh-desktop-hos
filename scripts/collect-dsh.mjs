@@ -20,7 +20,14 @@ import { wrapSharpStubCjs, wrapSharpStubEsm } from './lib/sharp-stub.mjs';
 const projectRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const dshRoot = resolve(projectRoot, '../deepseek-harness');
 const distDir = resolve(projectRoot, 'dsh-dist');
-const betterSqliteArchive = resolve(projectRoot, '../harmonypc-electron-versions/better-sqlite3编译指导（Electron37）/better-sqlite3-ohos-v138.tar.gz');
+// better-sqlite3 v138（aarch64，ABI 138）成品归档：优先取仓库内副本（native/better-sqlite3/，
+// CI 克隆自足）；本地开发若需重新生成归档，回退到兄弟目录
+// ../harmonypc-electron-versions/better-sqlite3编译指导（Electron37）/ 下同名文件。
+const betterSqliteArchive = (() => {
+  const inRepo = resolve(projectRoot, 'native/better-sqlite3/better-sqlite3-ohos-v138.tar.gz');
+  if (existsSync(inRepo)) return inRepo;
+  return resolve(projectRoot, '../harmonypc-electron-versions/better-sqlite3编译指导（Electron37）/better-sqlite3-ohos-v138.tar.gz');
+})();
 const requireBuiltinNode = resolve(projectRoot, 'native/require-builtin/require_builtin.node');
 
 /**
