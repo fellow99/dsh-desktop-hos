@@ -110,6 +110,23 @@ EntryAbility (ArkTS) → Electron-on-HarmonyOS → main process (Node 22.17)
 - **构建四阶段**：`collect-runtime → build-dsh → collect-dsh`，然后 `powershell scripts\build-debug.ps1` 出 HAP，`hdc app install` 部署。
 - 每项能力须对照 `docs/鸿蒙环境能力清单-0.2.1.md` **如实标注**（✅ / ⚠️ / ❌ / ⛔），**不伪造能力**；命令执行围栏必须注明「best-effort 可绕过，非沙箱」。
 
+### CI 口径（未签名 HAP 构建，`.github/workflows/build-hap.yml`）
+
+- **触发**：push main / tag `v*` / PR / `workflow_dispatch`。tag 推送 → 完整构建并由
+  `softprops/action-gh-release@v2` 发 GitHub Release；main/PR/dispatch → 只留 Actions artifact（7 天）。
+- **产物**：`dsh-desktop-hos-<ver>-<sha8>-unsigned.hap` + `.sha256`；Release 正文首行注明
+  「未签名 HAP —— 装机前请自行签名」（签名材料零入库纪律，CI 不持有任何证书/口令）。
+- **CI 克隆兄弟工程**：`../deepseek-harness`（tag `dsh-v0.3.0-rc.2`）、`../dsh-market`（tag
+  `v1.88.1`）、`../harmonypc-electron`（分支 `fellow99/baseline`，钉 SHA，`GIT_LFS_SKIP_SMUDGE=1`）；
+  Electron 37 运行时 `.so` 从 fellow99/harmonypc-electron Release `v37.2.3-20260825.1` 下载后
+  放入克隆外壳的 `ohos_hap/electron/libs/arm64-v8a/`（`.so` 不入库）。
+- **better-sqlite3 归档**：已提交 `native/better-sqlite3/better-sqlite3-ohos-v138.tar.gz`（CI 克隆
+  自足）；`collect-dsh.mjs` 优先读仓库内副本，本地重新生成归档时回退兄弟目录路径。
+- **工具链**：`ErBWs/setup-ohos@v2`（6.1.1.280）+ Node 24（PATH 末尾夺回优先）+ pnpm 11.28.5 +
+  JDK 17；hos 无 ohpm 中心仓依赖，`ohpm install` 只装 web_engine 外部依赖。
+- **踩坑备忘**：`permissions` 只能写在 workflow/job 级（step 级会导致整个工作流被 GitHub 拒解析，
+  run 无声失败）；tar 步骤（③b）在维护文档 `docs/构建签名与上架.md` 中是手工命令，CI 内直接执行。
+
 ---
 
 ## 七、技能自检与快速索引
