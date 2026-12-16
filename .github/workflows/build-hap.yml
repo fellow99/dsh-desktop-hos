@@ -120,8 +120,13 @@ jobs:
 
       - name: Toolchain env
         run: |
-          echo "DEVECO_SDK_HOME=${{ steps.hos.outputs.HOS_SDK_HOME }}" >> "$GITHUB_ENV"
-          echo "DEVECO_NODE_HOME=$(dirname '${{ steps.hos.outputs.HOS_SDK_HOME }}')/tool/node/bin" >> "$GITHUB_ENV"
+          # ErBWs/setup-ohos 把 HOS_SDK_HOME 注入为步骤环境变量（非 step output），
+          # 必须用进程环境取值；step-output 表达式会取到空值，写出的相对路径、下游
+          # collect-runtime 阶段 6（libc++_shared.so 注入）会直接失败。
+          SDK="${HOS_SDK_HOME:-}"
+          [ -n "$SDK" ] || { echo "::error:: HOS_SDK_HOME 未注入（setup-ohos 环境变量缺失）"; exit 1; }
+          echo "DEVECO_SDK_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "DEVECO_NODE_HOME=$(dirname "$SDK")/tool/node/bin" >> "$GITHUB_ENV"
 
       # ── 签名面守门：签名材料零入库纪律 ────────────────────────────────────
       # 入库版 build-profile.json5 的 signingConfigs 必须为 []；hvigorfile.ts 无材料
