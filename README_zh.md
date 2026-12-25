@@ -17,7 +17,7 @@
   <img src="https://img.shields.io/badge/license-MIT-2EA44F" alt="MIT">
 </p>
 
-**状态** `0.3.0`（`versionCode` 1200）—— 已构建并签名。核心链路（对话、Agent 循环、工具调用、会话持久化、插件市场、窗口状态）的 HarmonyOS 6.1.0.135（API 24）真机验证是在 **0.2.0** 上完成的；**0.3.0** 尚未重新做真机验证（目前仅验证构建与签名）。先把分发现实说清楚：**debug 签名的 HAP 绑定签名账号/设备**，**release 签名的包只能经 AppGallery 分发** —— 见[怎么获取](#怎么获取)。
+**状态** `0.3.0`（`versionCode` 1200）—— 已构建、签名并在真机（3QC0226526001227）完成 0.3.0 复验：API KEY、新建工作区、对话、图片分析、端侧文件读写/搜索/shell 等检查通过；载荷 dsh 0.3.0-rc.5。先把分发现实说清楚：**debug 签名的 HAP 绑定签名账号/设备**，**release 签名的包只能经 AppGallery 分发** —— 见[怎么获取](#怎么获取)。
 
 ## 为什么这条路线不一样
 
@@ -75,7 +75,7 @@
 
 | 外壳版本 | dsh（上游 tag） | 运行时 | 设备 / API | 验证程度 |
 |---|---|---|---|---|
-| `0.3.0` · `versionCode` 1200 | `dsh-v0.3.0-rc.5` | Electron 37 / Node 22.17.0（`harmonypc-electron`） | HarmonyOS 6.1.0.135 · API 24 · 2in1 / 平板 | 已构建并签名；真机复验待做（0.2.0 已验证） |
+| `0.3.0` · `versionCode` 1200 | `dsh-v0.3.0-rc.5` | Electron 37 / Node 22.17.0（`harmonypc-electron`） | HarmonyOS 6.1.0.135 · API 24 · 2in1 / 平板 | 已构建并签名；0.3.0 真机复验通过（3QC0226526001227）；载荷 dsh 0.3.0-rc.5 |
 
 `versionCode` 必须为数字，且每次向 AppGallery 提交都必须**严格递增**。上游 dsh 处于 developer preview：一个外壳钉一个 tag，`patches/<dsh-tag>/` 随之迁移。
 

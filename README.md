@@ -75,7 +75,7 @@ Three routes, in order of convenience:
 
 | Shell | dsh (upstream tag) | Runtime | Device / API | Verified |
 |---|---|---|---|---|
-| `0.3.0` · `versionCode` 1200 | `dsh-v0.3.0-rc.5` | Electron 37 / Node 22.17.0 (`harmonypc-electron`) | HarmonyOS 6.1.0.135 · API 24 · 2in1 / tablet | built & signed; on-device re-verification pending (0.2.0 was verified) |
+| `0.3.0` · `versionCode` 1200 | `dsh-v0.3.0-rc.5` | Electron 37 / Node 22.17.0 (`harmonypc-electron`) | HarmonyOS 6.1.0.135 · API 24 · 2in1 / tablet | built, signed and 0.3.0 re-verified on device (3QC0226526001227): API KEY, workspace, chat, image analysis and file/shell/search capability checks passed; payload dsh 0.3.0-rc.5 |
 
 `versionCode` must be a number and must **strictly increase** on every AppGallery submission. Upstream dsh is a developer preview: each shell pins one tag, and `patches/<dsh-tag>/` moves with it.
 
