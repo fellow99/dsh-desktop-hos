@@ -151,7 +151,7 @@ This project and the 3 consumed projects plus 1 architecture-reference project l
 
 ## Related docs
 
-- [docs/鸿蒙环境能力清单-0.2.1.md](docs/鸿蒙环境能力清单-0.2.1.md) — capability inventory for 0.2.2: what works on this edition, what does not, and how the ArkWeb edition compares
+- [docs/鸿蒙环境能力清单-0.2.1.md](docs/鸿蒙环境能力清单-0.2.1.md) — capability inventory for 0.3.0: what works on this edition, what does not, and how the ArkWeb edition compares
 - [docs/构建签名与上架.md](docs/构建签名与上架.md) — maintainer guide: architecture, tech stack, build stages, signing, on-device debugging, AppGallery submission
 - [docs/工程规划.md](docs/工程规划.md) — full engineering plan + final implementation record (Electron 37 landing, key adaptation changes, MVP trade-offs, cross-compilation optimization path)
 - [specs/README.md](specs/README.md) — spec document index (project-level + 9 module spec/plan, as-built)
