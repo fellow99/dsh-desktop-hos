@@ -11,7 +11,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/release-0.3.0-4D6BFE" alt="Version">
-  <img src="https://img.shields.io/badge/dsh-dsh--v0.3.0--rc.2-7C5CFF" alt="dsh version">
+  <img src="https://img.shields.io/badge/dsh-dsh--v0.3.0--rc.5-7C5CFF" alt="dsh version">
   <img src="https://img.shields.io/badge/HarmonyOS-API%2024-0A59F7" alt="HarmonyOS API 24">
   <img src="https://img.shields.io/badge/Electron-37-47848F" alt="Electron 37">
   <img src="https://img.shields.io/badge/license-MIT-2EA44F" alt="MIT">
@@ -75,7 +75,7 @@ Three routes, in order of convenience:
 
 | Shell | dsh (upstream tag) | Runtime | Device / API | Verified |
 |---|---|---|---|---|
-| `0.3.0` · `versionCode` 1200 | `dsh-v0.3.0-rc.2` | Electron 37 / Node 22.17.0 (`harmonypc-electron`) | HarmonyOS 6.1.0.135 · API 24 · 2in1 / tablet | built & signed; on-device re-verification pending (0.2.0 was verified) |
+| `0.3.0` · `versionCode` 1200 | `dsh-v0.3.0-rc.5` | Electron 37 / Node 22.17.0 (`harmonypc-electron`) | HarmonyOS 6.1.0.135 · API 24 · 2in1 / tablet | built & signed; on-device re-verification pending (0.2.0 was verified) |
 
 `versionCode` must be a number and must **strictly increase** on every AppGallery submission. Upstream dsh is a developer preview: each shell pins one tag, and `patches/<dsh-tag>/` moves with it.
 
@@ -95,7 +95,7 @@ Three HarmonyOS adaptations make it work: **loopback isolation** (bind a wildcar
 
 - **Electron-on-HarmonyOS** runtime ([`harmonypc-electron`](https://atomgit.com/jianguoxu/harmonypc-electron)) — Electron 37 / Node 22.17.0
 - **ArkTS / ArkUI** (Stage model) with the `web_engine` bridge HAR
-- Upstream [`deepseek-harness`](https://github.com/deepseek-ai/deepseek-harness) pinned at `dsh-v0.3.0-rc.2`; this shell's patches live in `patches/dsh-v0.3.0-rc.2/`
+- Upstream [`deepseek-harness`](https://github.com/deepseek-ai/deepseek-harness) pinned at `dsh-v0.3.0-rc.5`; this shell's patches live in `patches/dsh-v0.3.0-rc.5/`
 
 ## Build, sign & install
 
@@ -103,7 +103,7 @@ Requirements: DevEco Studio 4.0+ or the Command Line Tools, HarmonyOS SDK API 17
 
 ```
 node scripts/collect-runtime.mjs    # ① copy the runtime, then re-apply this app's customizations
-node scripts/build-dsh.mjs          # ② apply the 13 patches, build dsh + dsh-market
+node scripts/build-dsh.mjs          # ② apply the 10 patches, build dsh + dsh-market
 node scripts/collect-dsh.mjs        # ③ materialize dsh-dist
 powershell scripts\build-debug.ps1  # ④ build + sign the HAP
 hdc app install -r entry/build/default/outputs/default/entry-default-signed.hap

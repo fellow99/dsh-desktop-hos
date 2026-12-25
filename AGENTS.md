@@ -116,8 +116,8 @@ EntryAbility (ArkTS) → Electron-on-HarmonyOS → main process (Node 22.17)
   `softprops/action-gh-release@v2` 发 GitHub Release；main/PR/dispatch → 只留 Actions artifact（7 天）。
 - **产物**：`dsh-desktop-hos-<ver>-<sha8>-unsigned.hap` + `.sha256`；Release 正文首行注明
   「未签名 HAP —— 装机前请自行签名」（签名材料零入库纪律，CI 不持有任何证书/口令）。
-- **CI 克隆兄弟工程**：`../deepseek-harness`（tag `dsh-v0.3.0-rc.2`）、`../dsh-market`（tag
-  `v1.88.1`）、`../harmonypc-electron`（分支 `fellow99/baseline`，钉 SHA，`GIT_LFS_SKIP_SMUDGE=1`）；
+- **CI 克隆兄弟工程**：`../deepseek-harness`（tag `dsh-v0.3.0-rc.5`）、`../dsh-market`（tag
+  `v1.88.11`）、`../harmonypc-electron`（分支 `fellow99/baseline`，钉 SHA，`GIT_LFS_SKIP_SMUDGE=1`）；
   Electron 37 运行时 `.so` 从 fellow99/harmonypc-electron Release `v37.2.3-20260825.1` 下载后
   放入克隆外壳的 `ohos_hap/electron/libs/arm64-v8a/`（`.so` 不入库）。
 - **better-sqlite3 归档**：已提交 `native/better-sqlite3/better-sqlite3-ohos-v138.tar.gz`（CI 克隆
