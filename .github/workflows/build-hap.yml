@@ -22,8 +22,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # 上游 dsh 钉版（patches/dsh-v0.3.0-rc.5/ 与之一致）
-  DSH_TAG: dsh-v0.3.0-rc.5
+  # 上游 dsh 钉版（patches/dsh-v0.4.0-rc.1/ 与之一致）
+  DSH_TAG: dsh-v0.4.0-rc.1
   # dsh-market 钉版（collect-dsh.mjs 内 DSH_MARKET_VERSION=1.88.11 同源断言）
   MARKET_TAG: v1.88.11
   # Electron-on-鸿蒙 外壳分支（ArkTS 外壳 + manifest；.so 不入库，由运行时归档提供）

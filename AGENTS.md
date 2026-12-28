@@ -10,9 +10,9 @@
 
 **DSH Desktop · Electron on HarmonyOS Edition** — 在鸿蒙 2in1 / 平板（API 24）上通过 **Electron 37** 运行官方未改动的 dsh Web UI，是真正的 Electron 应用，而非 ArkUI 重写界面。
 
-- **版本**：0.3.0（`versionCode` 1200）｜ 上游基线 `dsh-v0.3.0-rc.5` ｜ Electron 37 / Node 22.17.0（`../harmonypc-electron`）
+- **版本**：0.4.0（`versionCode` 1300）｜ 上游基线 `dsh-v0.4.0-rc.1` ｜ Electron 37 / Node 22.17.0（`../harmonypc-electron`）
 - **运行时权限**：需 ACL 受限权限 `ohos.permission.kernel.ALLOW_WRITABLE_CODE_MEMORY`（JIT）—— **2in1 / 平板专用**
-- **适配方式**：10 处 dsh 上游源码补丁（`patches/dsh-v0.3.0-rc.5/`）+ 三项鸿蒙适配（loopback 隔离、无软/硬链接、`HOME` 重定向进沙箱）
+- **适配方式**：10 处 dsh 上游源码补丁（`patches/dsh-v0.4.0-rc.1/`）+ 三项鸿蒙适配（loopback 隔离、无软/硬链接、`HOME` 重定向进沙箱）
 
 ### 运行模型（单进程、单源）
 ```
@@ -41,7 +41,7 @@ EntryAbility (ArkTS) → Electron-on-HarmonyOS → main process (Node 22.17)
 | `scripts/` | 四段构建：`collect-runtime → build-dsh → collect-dsh`，及 `build-debug` |
 | `runtime-overlays/` | 每次运行时拷贝后重放的定制（prune + overlay） |
 | `profiles/desktop/` | 自定义 desktop profile |
-| `patches/dsh-v0.3.0-rc.5/` | dsh 上游 10 处补丁 |
+| `patches/dsh-v0.4.0-rc.1/` | dsh 上游 10 处补丁 |
 | `plugins/` | 本工程自有插件（`harmony-plugin-XXX`，全部默认加载） |
 | `skills/` | 本工程自有工具技能（kebab-case，随 HAP 内置） |
 | `specs/` | as-built 规格（013、101–108、110–112、114–115、117、201、202） |
@@ -116,7 +116,7 @@ EntryAbility (ArkTS) → Electron-on-HarmonyOS → main process (Node 22.17)
   `softprops/action-gh-release@v2` 发 GitHub Release；main/PR/dispatch → 只留 Actions artifact（7 天）。
 - **产物**：`dsh-desktop-hos-<ver>-<sha8>-unsigned.hap` + `.sha256`；Release 正文首行注明
   「未签名 HAP —— 装机前请自行签名」（签名材料零入库纪律，CI 不持有任何证书/口令）。
-- **CI 克隆兄弟工程**：`../deepseek-harness`（tag `dsh-v0.3.0-rc.5`）、`../dsh-market`（tag
+- **CI 克隆兄弟工程**：`../deepseek-harness`（tag `dsh-v0.4.0-rc.1`）、`../dsh-market`（tag
   `v1.88.11`）、`../harmonypc-electron`（分支 `fellow99/baseline`，钉 SHA，`GIT_LFS_SKIP_SMUDGE=1`）；
   Electron 37 运行时 `.so` 从 fellow99/harmonypc-electron Release `v37.2.3-20260825.1` 下载后
   放入克隆外壳的 `ohos_hap/electron/libs/arm64-v8a/`（`.so` 不入库）。

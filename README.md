@@ -10,8 +10,8 @@
 <p align="center"><sub><b>Device capture, not a mockup</b> — HarmonyOS 6.1.0.135 (API 24), 2in1. The UI is the official dsh Web UI, loaded same-origin from the in-process dsh Host.</sub></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/release-0.3.0-4D6BFE" alt="Version">
-  <img src="https://img.shields.io/badge/dsh-dsh--v0.3.0--rc.5-7C5CFF" alt="dsh version">
+  <img src="https://img.shields.io/badge/release-0.4.0-4D6BFE" alt="Version">
+  <img src="https://img.shields.io/badge/dsh-dsh--v0.4.0--rc.1-7C5CFF" alt="dsh version">
   <img src="https://img.shields.io/badge/HarmonyOS-API%2024-0A59F7" alt="HarmonyOS API 24">
   <img src="https://img.shields.io/badge/Electron-37-47848F" alt="Electron 37">
   <img src="https://img.shields.io/badge/license-MIT-2EA44F" alt="MIT">
@@ -75,7 +75,7 @@ Three routes, in order of convenience:
 
 | Shell | dsh (upstream tag) | Runtime | Device / API | Verified |
 |---|---|---|---|---|
-| `0.3.0` · `versionCode` 1200 | `dsh-v0.3.0-rc.5` | Electron 37 / Node 22.17.0 (`harmonypc-electron`) | HarmonyOS 6.1.0.135 · API 24 · 2in1 / tablet | built, signed and 0.3.0 re-verified on device (3QC0226526001227): API KEY, workspace, chat, image analysis and file/shell/search capability checks passed; payload dsh 0.3.0-rc.5 |
+| `0.3.0` · `versionCode` 1200 | `dsh-v0.4.0-rc.1` | Electron 37 / Node 22.17.0 (`harmonypc-electron`) | HarmonyOS 6.1.0.135 · API 24 · 2in1 / tablet | built, signed and 0.3.0 re-verified on device (3QC0226526001227): API KEY, workspace, chat, image analysis and file/shell/search capability checks passed; payload dsh 0.3.0-rc.5 |
 
 `versionCode` must be a number and must **strictly increase** on every AppGallery submission. Upstream dsh is a developer preview: each shell pins one tag, and `patches/<dsh-tag>/` moves with it.
 
@@ -95,7 +95,7 @@ Three HarmonyOS adaptations make it work: **loopback isolation** (bind a wildcar
 
 - **Electron-on-HarmonyOS** runtime ([`harmonypc-electron`](https://atomgit.com/jianguoxu/harmonypc-electron)) — Electron 37 / Node 22.17.0
 - **ArkTS / ArkUI** (Stage model) with the `web_engine` bridge HAR
-- Upstream [`deepseek-harness`](https://github.com/deepseek-ai/deepseek-harness) pinned at `dsh-v0.3.0-rc.5`; this shell's patches live in `patches/dsh-v0.3.0-rc.5/`
+- Upstream [`deepseek-harness`](https://github.com/deepseek-ai/deepseek-harness) pinned at `dsh-v0.4.0-rc.1`; this shell's patches live in `patches/dsh-v0.4.0-rc.1/`
 
 ## Build, sign & install
 
@@ -151,7 +151,7 @@ This project and the 3 consumed projects plus 1 architecture-reference project l
 
 ## Related docs
 
-- [docs/鸿蒙环境能力清单-0.2.1.md](docs/鸿蒙环境能力清单-0.2.1.md) — capability inventory for 0.3.0: what works on this edition, what does not, and how the ArkWeb edition compares
+- [docs/鸿蒙环境能力清单-0.2.1.md](docs/鸿蒙环境能力清单-0.2.1.md) — capability inventory for 0.4.0: what works on this edition, what does not, and how the ArkWeb edition compares
 - [docs/构建签名与上架.md](docs/构建签名与上架.md) — maintainer guide: architecture, tech stack, build stages, signing, on-device debugging, AppGallery submission
 - [docs/工程规划.md](docs/工程规划.md) — full engineering plan + final implementation record (Electron 37 landing, key adaptation changes, MVP trade-offs, cross-compilation optimization path)
 - [specs/README.md](specs/README.md) — spec document index (project-level + 9 module spec/plan, as-built)
