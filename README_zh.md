@@ -10,14 +10,14 @@
 <p align="center"><sub><b>真机实拍，不是效果图</b> —— HarmonyOS 6.1.0.135（API 24），2in1。界面就是官方 dsh Web UI，由进程内 dsh Host 同源加载。</sub></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/release-0.3.0-4D6BFE" alt="版本">
-  <img src="https://img.shields.io/badge/dsh-dsh--v0.3.0--rc.5-7C5CFF" alt="dsh 版本">
+  <img src="https://img.shields.io/badge/release-0.4.0-4D6BFE" alt="版本">
+  <img src="https://img.shields.io/badge/dsh-dsh--v0.4.0--rc.1-7C5CFF" alt="dsh 版本">
   <img src="https://img.shields.io/badge/HarmonyOS-API%2024-0A59F7" alt="HarmonyOS API 24">
   <img src="https://img.shields.io/badge/Electron-37-47848F" alt="Electron 37">
   <img src="https://img.shields.io/badge/license-MIT-2EA44F" alt="MIT">
 </p>
 
-**状态** `0.3.0`（`versionCode` 1200）—— 已构建、签名并在真机（3QC0226526001227）完成 0.3.0 复验：API KEY、新建工作区、对话、图片分析、端侧文件读写/搜索/shell 等检查通过；载荷 dsh 0.3.0-rc.5。先把分发现实说清楚：**debug 签名的 HAP 绑定签名账号/设备**，**release 签名的包只能经 AppGallery 分发** —— 见[怎么获取](#怎么获取)。
+**状态** `0.4.0`（`versionCode` 1300）—— 已构建并签名；0.3.0 已在真机完成复验（API KEY、新建工作区、对话、图片分析、端侧文件读写/搜索/shell 等检查通过），**0.4.0 真机复验待做**；载荷 dsh 0.4.0-rc.1。先把分发现实说清楚：**debug 签名的 HAP 绑定签名账号/设备**，**release 签名的包只能经 AppGallery 分发** —— 见[怎么获取](#怎么获取)。
 
 ## 为什么这条路线不一样
 
@@ -75,7 +75,7 @@
 
 | 外壳版本 | dsh（上游 tag） | 运行时 | 设备 / API | 验证程度 |
 |---|---|---|---|---|
-| `0.3.0` · `versionCode` 1200 | `dsh-v0.3.0-rc.5` | Electron 37 / Node 22.17.0（`harmonypc-electron`） | HarmonyOS 6.1.0.135 · API 24 · 2in1 / 平板 | 已构建并签名；0.3.0 真机复验通过（3QC0226526001227）；载荷 dsh 0.3.0-rc.5 |
+| `0.4.0` · `versionCode` 1300 | `dsh-v0.4.0-rc.1` | Electron 37 / Node 22.17.0（`harmonypc-electron`） | HarmonyOS 6.1.0.135 · API 24 · 2in1 / 平板 | 已构建并签名；0.4.0 真机复验待做（0.3.0 真机复验通过）；载荷 dsh 0.4.0-rc.1 |
 
 `versionCode` 必须为数字，且每次向 AppGallery 提交都必须**严格递增**。上游 dsh 处于 developer preview：一个外壳钉一个 tag，`patches/<dsh-tag>/` 随之迁移。
 
@@ -95,7 +95,7 @@ EntryAbility（ArkTS）→ Electron-on-HarmonyOS → 主进程（Node 22.17）
 
 - **Electron-on-HarmonyOS** 运行时（[`harmonypc-electron`](https://atomgit.com/jianguoxu/harmonypc-electron)）—— Electron 37 / Node 22.17.0
 - **ArkTS / ArkUI**（Stage 模型）+ `web_engine` 桥接 HAR
-- 上游 [`deepseek-harness`](https://github.com/deepseek-ai/deepseek-harness) 锁定 `dsh-v0.3.0-rc.5`；本壳的补丁在 `patches/dsh-v0.3.0-rc.5/`
+- 上游 [`deepseek-harness`](https://github.com/deepseek-ai/deepseek-harness) 锁定 `dsh-v0.4.0-rc.1`；本壳的补丁在 `patches/dsh-v0.4.0-rc.1/`
 
 ## 构建、签名与安装
 
@@ -125,7 +125,7 @@ hdc app install -r entry/build/default/outputs/default/entry-default-signed.hap
 │   ├── scripts/                   # 四阶段构建：collect-runtime → build-dsh → collect-dsh，外加 build-debug / build-release
 │   ├── runtime-overlays/          # 每次运行时 copy 后重新施加的应用定制（prune + overlay）
 │   ├── profiles/desktop/          # 自定义 desktop profile（cordis.patch.yml + package.json）
-│   ├── patches/                   # dsh 上游 patch（0.3.0-rc.5：10 个）
+│   ├── patches/                   # dsh 上游 patch（0.4.0-rc.1：10 个）
 │   ├── docs/                      # 工程规划与最终实现记录
 │   ├── plugins/                   # 本工程专用插件（harmony-plugin-XXX；编译期打入 HAP，运行期全部默认加载）
 │   ├── skills/                    # 本工程专用工具技能（功能性 kebab-case、无前缀；随 HAP 分发，作为 bundled 技能根提供）

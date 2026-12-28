@@ -17,7 +17,7 @@
   <img src="https://img.shields.io/badge/license-MIT-2EA44F" alt="MIT">
 </p>
 
-**Status** `0.3.0` (`versionCode` 1200) — built and signed. Core flows (chat, agent loop, tool calls, session persistence, plugin market, window state) were verified on a HarmonyOS 6.1.0.135 (API 24) device for **0.2.0**; the **0.3.0** build has not been re-verified on device yet (build + signature verified only). Distribution reality up front: a **debug-signed HAP is bound to the signing account/device**, and a **release-signed package can only ship through AppGallery** — see [How to get it](#how-to-get-it).
+**Status** `0.4.0` (`versionCode` 1300) — built and signed. Core flows (chat, agent loop, tool calls, session persistence, plugin market, window state) were verified on a HarmonyOS 6.1.0.135 (API 24) device for **0.3.0**; the **0.4.0** build is pending device re-verification. Distribution reality up front: a **debug-signed HAP is bound to the signing account/device**, and a **release-signed package can only ship through AppGallery** — see [How to get it](#how-to-get-it).
 
 ## Why this port is different
 
@@ -75,7 +75,7 @@ Three routes, in order of convenience:
 
 | Shell | dsh (upstream tag) | Runtime | Device / API | Verified |
 |---|---|---|---|---|
-| `0.3.0` · `versionCode` 1200 | `dsh-v0.4.0-rc.1` | Electron 37 / Node 22.17.0 (`harmonypc-electron`) | HarmonyOS 6.1.0.135 · API 24 · 2in1 / tablet | built, signed and 0.3.0 re-verified on device (3QC0226526001227): API KEY, workspace, chat, image analysis and file/shell/search capability checks passed; payload dsh 0.3.0-rc.5 |
+| `0.4.0` · `versionCode` 1300 | `dsh-v0.4.0-rc.1` | Electron 37 / Node 22.17.0 (`harmonypc-electron`) | HarmonyOS 6.1.0.135 · API 24 · 2in1 / tablet | built and signed; 0.4.0 device re-verification pending (0.3.0 re-verified on device: API KEY, workspace, chat, image analysis and file/shell/search checks passed); payload dsh 0.4.0-rc.1 |
 
 `versionCode` must be a number and must **strictly increase** on every AppGallery submission. Upstream dsh is a developer preview: each shell pins one tag, and `patches/<dsh-tag>/` moves with it.
 
@@ -125,7 +125,7 @@ This project and the 3 consumed projects plus 1 architecture-reference project l
 │   ├── scripts/                   # Four-stage build: collect-runtime → build-dsh → collect-dsh, plus build-debug / build-release
 │   ├── runtime-overlays/          # App customizations re-applied after every runtime copy (prune + overlay)
 │   ├── profiles/desktop/          # Custom desktop profile (cordis.patch.yml + package.json)
-│   ├── patches/                   # dsh upstream patches (10 for 0.3.0)
+│   ├── patches/                   # dsh upstream patches (10 for 0.4.0)
 │   ├── docs/                      # Engineering plan and final implementation record
 │   ├── plugins/                   # This project's own plugins (harmony-plugin-XXX; baked into the HAP, all loaded by default)
 │   ├── skills/                    # This project's own tool skills (kebab-case, no prefix; shipped in the HAP as the bundled skill root)
